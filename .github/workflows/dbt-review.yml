@@ -24,11 +24,9 @@ jobs:
 
       - name: Review
         env:
-          # Read access to the tool's repository while it is private; drop it once the repository is public.
-          DBT_REVIEW_TOKEN: ${{ secrets.DBT_REVIEW_TOKEN }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: |
-          tool="git+https://x-access-token:${DBT_REVIEW_TOKEN}@github.com/MartinRajniak/dbt-review@main"
+          tool="git+https://github.com/MartinRajniak/dbt-review@main"
           uvx --from "$tool" dbt-review --help > /dev/null # install once, outside the timed review
           set +e
           uvx --from "$tool" dbt-review --base origin/duckdb > review.txt 2>&1
